@@ -14,23 +14,60 @@
 //////////////////////////////////////////////////////////////////////
 
 
-
+function search(animals, name) {
+    for (let i = 0; i < animals.length; i++) {
+      if (animals[i].name === name) {
+        return animals[i];
+      }
+    }
+    return null;
+  }
 //////////////////////////////////////////////////////////////////////
 // Step 2 - Replace //////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 
-
+function replace(animals, name, replacement) {
+    for (let i = 0; i < animals.length; i++) {
+      if (animals[i].name === name) {
+        animals[i] = replacement;
+        return;
+      }
+    }
+  }
 
 //////////////////////////////////////////////////////////////////////
 // Step 3 - Remove ///////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 
-
+function remove(animals, name) {
+    for (let i = 0; i < animals.length; i++) {
+      if (animals[i].name === name) {
+        animals.splice(i, 1);
+        return;
+      }
+    }
+  }
 
 //////////////////////////////////////////////////////////////////////
 // Step 4 - Add ///////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 
+function add(animals, animal) {
+    // Check that animal has a valid name and species
+    if (!animal.name || !animal.species) {
+      return;
+    }
+  
+    // Check if an animal with the same name already exists
+    for (let i = 0; i < animals.length; i++) {
+      if (animals[i].name === animal.name) {
+        return;
+      }
+    }
+  
+    // Push the new animal object into the array
+    animals.push(animal);
+  }
 
 
 /**
